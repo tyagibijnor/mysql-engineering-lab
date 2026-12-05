@@ -41,3 +41,11 @@ Explore the directories to find SQL examples, database exercises, technical note
 ## Objective
 
 Build a structured collection of practical MySQL implementations and database engineering techniques.
+
+## Author
+
+**Navneet Tyagi**
+
+Software Development | Python | Generative AI
+
+*Learning, building, and sharing practical software engineering projects.*
