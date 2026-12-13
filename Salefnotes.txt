@@ -1,0 +1,559 @@
+mysql> SELECT * from employees where salary >= 65000;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees where department != "Engineering"; #salary >= 65000;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+
+
+What will happen if we use AND and OR together without parentheses?
+
+
+mysql> USE sql_engineering_lab;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> 
+mysql> SHOW TABLES;
++-------------------------------+
+| Tables_in_sql_engineering_lab |
++-------------------------------+
+| employees                     |
++-------------------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> DESCRIBE employees;
++-------------+---------------+------+-----+-------------------+-------------------+
+| Field       | Type          | Null | Key | Default           | Extra             |
++-------------+---------------+------+-----+-------------------+-------------------+
+| employee_id | int unsigned  | NO   | PRI | NULL              | auto_increment    |
+| full_name   | varchar(100)  | NO   |     | NULL              |                   |
+| email       | varchar(150)  | NO   | UNI | NULL              |                   |
+| department  | varchar(60)   | YES  |     | NULL              |                   |
+| salary      | decimal(10,2) | YES  |     | NULL              |                   |
+| created_at  | timestamp     | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++-------------+---------------+------+-----+-------------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * FROM employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees whre salary >= 65000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'salary >= 65000' at line 1
+mysql> SELECT * from employees whre salary => 65000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'salary => 65000' at line 1
+mysql> SELECT * from employees where salary => 65000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=> 65000' at line 1
+mysql> SELECT * from employees where salary >= 65000;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees where department != "Engineering"; #salary >= 65000;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SET GLOBAL log_output = 'FILE';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL general_log_file = '/var/log/mysql/general.log';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL general_log = 'ON';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> SET GLOBAL log_output = 'FILE';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL slow_query_log_file = '/var/log/mysql/mysql-slow.log';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL long_query_time = 2;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL slow_query_log = 'ON';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * from employees whre id < 2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'id < 2' at line 1
+mysql> SELECT * from employees where id < 2;
+ERROR 1054 (42S22): Unknown column 'id' in 'where clause'
+mysql> SELECT * from employees where employee_D < 2;
+ERROR 1054 (42S22): Unknown column 'employee_D' in 'where clause'
+mysql> SELECT * from employees where employee_id < 2;
++-------------+-------------+------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email            | department  | salary   | created_at          |
++-------------+-------------+------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+------------------+-------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * from employees where salary >= 65000;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * from employees where department != "Engineering";
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> ELECT * from employees where employee_id < 2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ELECT * from employees where employee_id < 2' at line 1
+mysql> SELECT * from employees where employee_id < 2;
++-------------+-------------+------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email            | department  | salary   | created_at          |
++-------------+-------------+------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+------------------+-------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> SELECT * from employess;
+ERROR 1146 (42S02): Table 'sql_engineering_lab.employess' doesn't exist
+mysql> SELECT * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> \#
+mysql> SELECT * from employees where department = "HR" AND salary > 60000;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * from employees where department = "Engineering" OR salary > 70000;
++-------------+-------------+------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email            | department  | salary   | created_at          |
++-------------+-------------+------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+------------------+-------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * from employees where salary != 75000;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * from employees where salary in (75000,65000,75000);
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees where department like '%neer%;
+    '> ';
+Empty set (0.00 sec)
+
+mysql> SELECT * from employees where department like '%neer%';
++-------------+-------------+------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email            | department  | salary   | created_at          |
++-------------+-------------+------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+------------------+-------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> SELECt * from employees where salary between 65000 AND 75000;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECt * from employees where salary is null;
+Empty set (0.00 sec)
+
+mysql> SELECt * from employees where department in ("HR","Engineering");
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECt * from employees where fullname like 'P%';
+ERROR 1054 (42S22): Unknown column 'fullname' in 'where clause'
+mysql> SELECt * from employees where full_name like 'P%';
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECt * from employees where email like '%example.com';
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> Next;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'Next' at line 1
+mysql> 
+mysql> SELECT * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees order by salary desc;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees order by salary asc;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT * from employees order by employee_id asc;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees order by department ASC, salary desc;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from employees WHERE salary is not null;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECt * from employees order by salary desc limit 1;
++-------------+-------------+------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email            | department  | salary   | created_at          |
++-------------+-------------+------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com | Engineering | 75000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+------------------+-------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECt * from employees order by salary asc limit 1;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECt * from employees order by salary desc limit 1,1;
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECt * from employees order by salary desc limit 2;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> INSERT into employees VALUES(3,"Sam","sam@example.com","IT",'75000.00',"2026-12-13 14:00:20");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
+|           3 | Sam         | sam@example.com   | IT          | 75000.00 | 2026-12-13 14:00:20 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECt * from employees order by salary desc limit 1,1;
++-------------+-----------+-----------------+------------+----------+---------------------+
+| employee_id | full_name | email           | department | salary   | created_at          |
++-------------+-----------+-----------------+------------+----------+---------------------+
+|           3 | Sam       | sam@example.com | IT         | 75000.00 | 2026-12-13 14:00:20 |
++-------------+-----------+-----------------+------------+----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MAX(salary) AS second_highest_salary
+    -> FROM employees
+    -> WHERE salary < (
+    ->     SELECT MAX(salary)
+    ->     FROM employees
+    -> );
++-----------------------+
+| second_highest_salary |
++-----------------------+
+|              65000.00 |
++-----------------------+
+1 row in set (0.01 sec)
+
+mysql> SELECt * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
+|           3 | Sam         | sam@example.com   | IT          | 75000.00 | 2026-12-13 14:00:20 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT distinct salary from employee order by salary desc limi1 offset 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'limi1 offset 1' at line 1
+mysql> SELECT distinct salary from employee order by salary desc limit offset 1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1' at line 1
+mysql> SELECT distinct salary from employee order by salary desc limit 1 offset 1;
+ERROR 1146 (42S02): Table 'sql_engineering_lab.employee' doesn't exist
+mysql> SELECT distinct salary from employees order by salary desc limit 1 offset 1;
++----------+
+| salary   |
++----------+
+| 65000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECt * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
+|           3 | Sam         | sam@example.com   | IT          | 75000.00 | 2026-12-13 14:00:20 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT distinct salary from employees order by salary desc limit 1;
++----------+
+| salary   |
++----------+
+| 75000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT distinct salary from employees order by salary desc limit 1 offset 1;
++----------+
+| salary   |
++----------+
+| 65000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> [Finsert into tabl1 values (2,'Kat');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '[Finsert into tabl1 values (2,'Kat')' at line 1
+mysql> insert into employees values (4,"Dhananjay","dhananjay@dj.com","DB","65000.00","2026-12-13 14:00:00");
+Query OK, 1 row affected (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> SELECt * from employees;
++-------------+-------------+-------------------+-------------+----------+---------------------+
+| employee_id | full_name   | email             | department  | salary   | created_at          |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+|           1 | Amit Sharma | amit@example.com  | Engineering | 75000.00 | 2026-12-06 14:00:24 |
+|           2 | Priya Verma | priya@example.com | HR          | 65000.00 | 2026-12-06 14:00:24 |
+|           3 | Sam         | sam@example.com   | IT          | 75000.00 | 2026-12-13 14:00:20 |
+|           4 | Dhananjay   | dhananjay@dj.com  | DB          | 65000.00 | 2026-12-13 14:00:00 |
++-------------+-------------+-------------------+-------------+----------+---------------------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT distinct salary from employees order by salary desc limit 1;
++----------+
+| salary   |
++----------+
+| 75000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT distinct salary from employees order by salary desc limit 1 offset 1;
++----------+
+| salary   |
++----------+
+| 65000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * from employee where salary = ( select distinct salary from employees order by salary desc limit 1 offset 1);
+ERROR 1146 (42S02): Table 'sql_engineering_lab.employee' doesn't exist
+mysql> SELECT * from employees where salary = ( select distinct salary from employees order by salary desc limit 1 offset 1);
++-------------+-------------+-------------------+------------+----------+---------------------+
+| employee_id | full_name   | email             | department | salary   | created_at          |
++-------------+-------------+-------------------+------------+----------+---------------------+
+|           2 | Priya Verma | priya@example.com | HR         | 65000.00 | 2026-12-06 14:00:24 |
+|           4 | Dhananjay   | dhananjay@dj.com  | DB         | 65000.00 | 2026-12-13 14:00:00 |
++-------------+-------------+-------------------+------------+----------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT salary
+    -> FROM employees
+    -> ORDER BY salary DESC
+    -> LIMIT 1 OFFSET 1;
++----------+
+| salary   |
++----------+
+| 65000.00 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> UPDATE employees
+    -> SET salary = 70000
+    -> WHERE employee_id = 2;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> 
+mysql> SELECT employee_id, full_name, salary
+    -> FROM employees
+    -> WHERE employee_id = 2;
++-------------+-------------+----------+
+| employee_id | full_name   | salary   |
++-------------+-------------+----------+
+|           2 | Priya Verma | 70000.00 |
++-------------+-------------+----------+
+1 row in set (0.00 sec)
+
+mysql> ROLLBACK;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT employee_id, full_name, salary
+    -> FROM employees
+    -> WHERE employee_id = 2;
++-------------+-------------+----------+
+| employee_id | full_name   | salary   |
++-------------+-------------+----------+
+|           2 | Priya Verma | 65000.00 |
++-------------+-------------+----------+
+1 row in set (0.00 sec)
+
+mysql> SHOW TABLE STATUS LIKE 'employees'\G
+*************************** 1. row ***************************
+           Name: employees
+         Engine: InnoDB
+        Version: 10
+     Row_format: Dynamic
+           Rows: 4
+ Avg_row_length: 4096
+    Data_length: 16384
+Max_data_length: 0
+   Index_length: 16384
+      Data_free: 0
+ Auto_increment: 5
+    Create_time: 2026-12-06 13:36:13
+    Update_time: 2026-12-13 15:08:21
+     Check_time: NULL
+      Collation: utf8mb4_0900_ai_ci
+       Checksum: NULL
+ Create_options: 
+        Comment: 
+1 row in set (0.01 sec)
+
+mysql> 
+
+
