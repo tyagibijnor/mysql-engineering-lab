@@ -1,0 +1,66 @@
+mysql> select employee_name, extract(year from attendance_date) from employee_attendance;
++---------------+------------------------------------+
+| employee_name | extract(year from attendance_date) |
++---------------+------------------------------------+
+| Cris          |                               2026 |
+| leo           |                               2026 |
+| lamine        |                               2026 |
+| muller        |                               2026 |
+| ney           |                               2026 |
++---------------+------------------------------------+
+5 rows in set (0.01 sec)
+
+mysql> select employee_name, extract(month from attendance_date) from employee_attendance;
++---------------+-------------------------------------+
+| employee_name | extract(month from attendance_date) |
++---------------+-------------------------------------+
+| Cris          |                                  12 |
+| leo           |                                  12 |
+| lamine        |                                  12 |
+| muller        |                                  12 |
+| ney           |                                  11 |
++---------------+-------------------------------------+
+5 rows in set (0.00 sec)
+
+mysql> select employee_name, extract(day from attendance_date) from employee_attendance;
++---------------+-----------------------------------+
+| employee_name | extract(day from attendance_date) |
++---------------+-----------------------------------+
+| Cris          |                                10 |
+| leo           |                                11 |
+| lamine        |                                12 |
+| muller        |                                13 |
+| ney           |                                25 |
++---------------+-----------------------------------+
+5 rows in set (0.00 sec)
+
+mysql> select employee_name, logout_time-login_time as working_time from employee_attendance;
++---------------+--------------+
+| employee_name | working_time |
++---------------+--------------+
+| Cris          |        90000 |
+| leo           |        90000 |
+| lamine        |        90000 |
+| muller        |        90000 |
+| ney           |        90000 |
++---------------+--------------+
+5 rows in set (0.00 sec)
+
+    -> 
+    -> 
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'hrs from employee_attendance' at line 1
+mysql> select employee_name,timediff(logout_time,login_time) as working_hrs from employee_attendance
+    -> ;
++---------------+-------------+
+| employee_name | working_hrs |
++---------------+-------------+
+| Cris          | 09:00:00    |
+| leo           | 09:00:00    |
+| lamine        | 09:00:00    |
+| muller        | 09:00:00    |
+| ney           | 09:00:00    |
++---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> 

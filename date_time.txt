@@ -1,0 +1,103 @@
+mysql> create table students (
+    -> stud_id int primary key auto_increment,
+    -> stud_name varchar(20)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into students(stud_name) values
+    -> ('kevin'),('muller'),('olise');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from sttudents;
+ERROR 1146 (42S02): Table 'prac.sttudents' doesn't exist
+mysql> select * from students;
++---------+-----------+
+| stud_id | stud_name |
++---------+-----------+
+|       1 | kevin     |
+|       2 | muller    |
+|       3 | olise     |
++---------+-----------+
+3 rows in set (0.01 sec)
+
+mysql> create table employee_attendance (
+    ->  attendance_id int auto_increment primary key,
+    ->  employee_name varchar(50),
+    ->   attendance_date date,
+    ->   login_time time,
+    ->   logout_time time,
+    ->   login_datetime datetime,
+    ->   record_timestamp timestamp default current_timestamp
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> insert into employee_attendance
+    -> (employee_name, attendance_date, login_time, logout_time, login_datetime)
+    -> values
+    -> ('Cris', '2026-12-10', '09:00:00', '18:00:00', '2026-12-10 09:00:00'),
+    -> ('leo', '2026-12-11', '09:30:00', '18:30:00', '2026-12-11 09:30:00'),
+    -> ('lamine', '2026-12-12', '08:45:00', '17:45:00', '2026-12-12 08:45:00'),
+    -> ('muller', '2026-12-13', '10:00:00', '19:00:00', '2026-12-13 10:00:00'),
+    -> ('ney', '2026-11-25', '09:15:00', '18:15:00', '2026-11-25 09:15:00');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+    -> 
+mysql> select * from employee_attendance;
++---------------+---------------+-----------------+------------+-------------+---------------------+---------------------+
+| attendance_id | employee_name | attendance_date | login_time | logout_time | login_datetime      | record_timestamp    |
++---------------+---------------+-----------------+------------+-------------+---------------------+---------------------+
+|             1 | Cris          | 2026-12-10      | 09:00:00   | 18:00:00    | 2026-12-10 09:00:00 | 2026-12-13 16:17:06 |
+|             2 | leo           | 2026-12-11      | 09:30:00   | 18:30:00    | 2026-12-11 09:30:00 | 2026-12-13 16:17:06 |
+|             3 | lamine        | 2026-12-12      | 08:45:00   | 17:45:00    | 2026-12-12 08:45:00 | 2026-12-13 16:17:06 |
+|             4 | muller        | 2026-12-13      | 10:00:00   | 19:00:00    | 2026-12-13 10:00:00 | 2026-12-13 16:17:06 |
+|             5 | ney           | 2026-11-25      | 09:15:00   | 18:15:00    | 2026-11-25 09:15:00 | 2026-12-13 16:17:06 |
++---------------+---------------+-----------------+------------+-------------+---------------------+---------------------+
+5 rows in set (0.01 sec)
+
+mysql> describe employee_attendance;
++------------------+-------------+------+-----+-------------------+-------------------+
+| Field            | Type        | Null | Key | Default           | Extra             |
++------------------+-------------+------+-----+-------------------+-------------------+
+| attendance_id    | int         | NO   | PRI | NULL              | auto_increment    |
+| employee_name    | varchar(50) | YES  |     | NULL              |                   |
+| attendance_date  | date        | YES  |     | NULL              |                   |
+| login_time       | time        | YES  |     | NULL              |                   |
+| logout_time      | time        | YES  |     | NULL              |                   |
+| login_datetime   | datetime    | YES  |     | NULL              |                   |
+| record_timestamp | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------------+-------------+------+-----+-------------------+-------------------+
+7 rows in set (0.02 sec)
+
+mysql> select now();
++---------------------+
+| now()               |
++---------------------+
+| 2026-12-13 16:20:15 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> select curdate();
++------------+
+| curdate()  |
++------------+
+| 2026-12-13 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> select curtime();
++-----------+
+| curtime() |
++-----------+
+| 16:20:25  |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select current_timestamp();
++---------------------+
+| current_timestamp() |
++---------------------+
+| 2026-12-13 16:20:29 |
++---------------------+
+1 row in set (0.00 sec)
