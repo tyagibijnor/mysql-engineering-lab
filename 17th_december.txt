@@ -1,0 +1,222 @@
+Last login: Thu Dec 17 18:35:49 on ttys000
+udaymadhok@Udays-MacBook-Air ~ % /usr/local/mysql/bin/mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| college             |
+| db_for_group_by     |
+| information_schema  |
+| join_practice       |
+| mysql               |
+| performance_schema  |
+| pizza_sales         |
+| prac                |
+| sakila              |
+| sql_engineering_lab |
+| sys                 |
+| world               |
++---------------------+
+12 rows in set (0.04 sec)
+
+mysql> create database dailysql;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use dailysql
+Database changed
+mysql> CREATE TABLE departments (
+    ->   dept_id   INT PRIMARY KEY,
+    ->   dept_name VARCHAR(50) NOT NULL,
+    ->   city      VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> CREATE TABLE employees (
+    ->   emp_id     INT PRIMARY KEY,
+    ->   emp_name   VARCHAR(50) NOT NULL,
+    ->   salary     INT,
+    ->   dept_id    INT,
+    ->   manager_id INT,
+    ->   FOREIGN KEY (dept_id) REFERENCES departments(dept_id),
+    ->   FOREIGN KEY (manager_id) REFERENCES employees(emp_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> 
+mysql> CREATE TABLE projects (
+    ->   project_id   INT PRIMARY KEY,
+    ->   project_name VARCHAR(50) NOT NULL,
+    ->   dept_id      INT,
+    ->   FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> 
+mysql> CREATE TABLE employee_projects (
+    ->   emp_id     INT,
+    ->   project_id INT,
+    ->   hours      INT,
+    ->   PRIMARY KEY (emp_id, project_id),
+    ->   FOREIGN KEY (emp_id) REFERENCES employees(emp_id),
+    ->   FOREIGN KEY (project_id) REFERENCES projects(project_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> show tables;
++--------------------+
+| Tables_in_dailysql |
++--------------------+
+| departments        |
+| employee_projects  |
+| employees          |
+| projects           |
++--------------------+
+4 rows in set (0.01 sec)
+
+mysql> INSERT INTO departments VALUES
+    -> (1,'Engineering','Bengaluru'),
+    -> (2,'Marketing','Mumbai'),
+    -> (3,'Finance','Gurugram'),
+    -> (4,'HR','Pune'),
+    -> (5,'Legal','Delhi');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> INSERT INTO employees VALUES
+    -> (1,'Asha',150000,1,NULL),
+    -> (2,'Ravi',95000,1,1),
+    -> (3,'Meera',105000,1,1),
+    -> (4,'Kabir',120000,2,NULL),
+    -> (5,'Neha',70000,2,4),
+    -> (6,'Imran',130000,3,NULL),
+    -> (7,'Divya',80000,3,6),
+    -> (8,'Sahil',60000,NULL,1),
+    -> (9,'Priya',90000,4,NULL),
+    -> (10,'Arjun',160000,1,1);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> INSERT INTO projects VALUES
+    -> (101,'Mobile App',1),
+    -> (102,'Data Platform',1),
+    -> (103,'Brand Campaign',2),
+    -> (104,'Audit 2026',3),
+    -> (105,'Office Move',NULL);
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> INSERT INTO employee_projects VALUES
+    -> (1,101,10),(2,101,30),(3,101,20),(3,102,25),
+    -> (4,103,15),(5,103,35),(6,104,20),(7,104,40),
+    -> (2,102,10),(8,101,5);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> show tables;
++--------------------+
+| Tables_in_dailysql |
++--------------------+
+| departments        |
+| employee_projects  |
+| employees          |
+| projects           |
++--------------------+
+4 rows in set (0.01 sec)
+
+mysql> describe employees;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| emp_id     | int         | NO   | PRI | NULL    |       |
+| emp_name   | varchar(50) | NO   |     | NULL    |       |
+| salary     | int         | YES  |     | NULL    |       |
+| dept_id    | int         | YES  | MUL | NULL    |       |
+| manager_id | int         | YES  | MUL | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> describe departments;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(50) | NO   |     | NULL    |       |
+| city      | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> select e.emp_name,d.dept_name
+    -> from employees e join departments d on e.dept_id=d.dept_id;
++----------+-------------+
+| emp_name | dept_name   |
++----------+-------------+
+| Asha     | Engineering |
+| Ravi     | Engineering |
+| Meera    | Engineering |
+| Arjun    | Engineering |
+| Kabir    | Marketing   |
+| Neha     | Marketing   |
+| Imran    | Finance     |
+| Divya    | Finance     |
+| Priya    | HR          |
++----------+-------------+
+9 rows in set (0.00 sec)
+
+mysql> select e.emp_name,d.city
+    -> from employees e join departments d on e.dept_id=d.dept_id;
++----------+-----------+
+| emp_name | city      |
++----------+-----------+
+| Asha     | Bengaluru |
+| Ravi     | Bengaluru |
+| Meera    | Bengaluru |
+| Arjun    | Bengaluru |
+| Kabir    | Mumbai    |
+| Neha     | Mumbai    |
+| Imran    | Gurugram  |
+| Divya    | Gurugram  |
+| Priya    | Pune      |
++----------+-----------+
+9 rows in set (0.01 sec)
+
+mysql> describe projects;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| project_id   | int         | NO   | PRI | NULL    |       |
+| project_name | varchar(50) | NO   |     | NULL    |       |
+| dept_id      | int         | YES  | MUL | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+3 rows in set (0.01 sec)
+
+mysql> select p.project_name,d.dept_name
+    -> from projects p join departments d on p.dept_id=d.dept_id;
++----------------+-------------+
+| project_name   | dept_name   |
++----------------+-------------+
+| Mobile App     | Engineering |
+| Data Platform  | Engineering |
+| Brand Campaign | Marketing   |
+| Audit 2026     | Finance     |
++----------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> 
