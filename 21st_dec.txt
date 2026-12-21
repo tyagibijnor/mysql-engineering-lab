@@ -1,0 +1,186 @@
+
+udaymadhok@Udays-MacBook-Air ~ % /usr/local/mysql/bin/mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE subquery_lab;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> USE subquery_lab;
+Database changed
+mysql> CREATE TABLE departments (
+    -> department_id INT PRIMARY KEY,
+    -> department_name VARCHAR(50) NOT NULL,
+    -> location VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE employees (
+    -> employee_id INT PRIMARY KEY,
+    -> employee_name VARCHAR(60) NOT NULL,
+    -> department_id INT,
+    -> manager_id INT,
+    -> salary DECIMAL(10,2),
+    -> hire_date DATE,
+    -> job_title VARCHAR(50),
+    -> FOREIGN KEY (department_id) REFERENCES departments(department_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE customers (
+    -> customer_id INT PRIMARY KEY,
+    -> customer_name VARCHAR(60) NOT NULL,
+    -> city VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CREATE TABLE orders (
+    -> order_id INT PRIMARY KEY,
+    -> customer_id INT,
+    -> order_date DATE,
+    -> amount DECIMAL(10,2),
+    -> status VARCHAR(20),
+    -> FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> INSERT INTO departments VALUES
+    -> (10, 'Analytics', 'Gurugram'),
+    -> (20, 'Engineering', 'Bengaluru'),
+    -> (30, 'Sales', 'Mumbai'),
+    -> (40, 'HR', 'Gurugram');
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employees VALUES
+    -> (101, 'Aarav', 10, NULL, 90000, '2022-01-10', 'Manager'),
+    -> (102, 'Diya', 10, 101, 65000, '2023-03-15', 'Analyst'),
+    -> (103, 'Kabir', 10, 101, 65000, '2024-06-01', 'Analyst'),
+    -> (104, 'Meera', 20, NULL, 110000,'2021-07-20', 'Manager'),
+    -> (105, 'Rohan', 20, 104, 80000, '2022-11-05', 'Engineer'),
+    -> (106, 'Sara', 20, 104, 95000, '2023-02-12', 'Engineer'),
+    -> (107, 'Ishaan',30, NULL, 85000, '2020-09-09', 'Manager'),
+    -> (108, 'Nisha', 30, 107, 55000, '2024-01-18', 'Sales Rep'),
+    -> (109, 'Vikram',30, 107, 55000, '2024-04-22', 'Sales Rep'),
+    -> (110, 'Tara', 40, NULL, 60000, '2023-08-30', 'HR Executive');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO customers VALUES
+    -> (1, 'Northstar Ltd', 'Delhi'),
+    -> (2, 'BluePeak', 'Mumbai'),
+    -> (3, 'GreenField', 'Pune'),
+    -> (4, 'Orbit Works', 'Delhi'),
+    -> (5, 'Nova Retail', 'Jaipur');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO orders VALUES
+    -> (1001, 1, '2025-01-05', 12000, 'Completed'),
+    -> (1002, 1, '2025-02-10', 8000, 'Completed'),
+    -> (1003, 2, '2025-01-15', 25000, 'Completed'),
+    -> (1004, 2, '2025-03-01', 5000, 'Pending'),
+    -> (1005, 3, '2025-02-20', 18000, 'Completed'),
+    -> (1006, 4, '2025-03-11', 30000, 'Completed'),
+    -> (1007, 4, '2025-04-01', 7000, 'Cancelled');
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM departments;
++---------------+-----------------+-----------+
+| department_id | department_name | location  |
++---------------+-----------------+-----------+
+|            10 | Analytics       | Gurugram  |
+|            20 | Engineering     | Bengaluru |
+|            30 | Sales           | Mumbai    |
+|            40 | HR              | Gurugram  |
++---------------+-----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees ORDER BY employee_id;
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+| employee_id | employee_name | department_id | manager_id | salary    | hire_date  | job_title    |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+|         101 | Aarav         |            10 |       NULL |  90000.00 | 2022-01-10 | Manager      |
+|         102 | Diya          |            10 |        101 |  65000.00 | 2023-03-15 | Analyst      |
+|         103 | Kabir         |            10 |        101 |  65000.00 | 2024-06-01 | Analyst      |
+|         104 | Meera         |            20 |       NULL | 110000.00 | 2021-07-20 | Manager      |
+|         105 | Rohan         |            20 |        104 |  80000.00 | 2022-11-05 | Engineer     |
+|         106 | Sara          |            20 |        104 |  95000.00 | 2023-02-12 | Engineer     |
+|         107 | Ishaan        |            30 |       NULL |  85000.00 | 2020-09-09 | Manager      |
+|         108 | Nisha         |            30 |        107 |  55000.00 | 2024-01-18 | Sales Rep    |
+|         109 | Vikram        |            30 |        107 |  55000.00 | 2024-04-22 | Sales Rep    |
+|         110 | Tara          |            40 |       NULL |  60000.00 | 2023-08-30 | HR Executive |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM customers;
++-------------+---------------+--------+
+| customer_id | customer_name | city   |
++-------------+---------------+--------+
+|           1 | Northstar Ltd | Delhi  |
+|           2 | BluePeak      | Mumbai |
+|           3 | GreenField    | Pune   |
+|           4 | Orbit Works   | Delhi  |
+|           5 | Nova Retail   | Jaipur |
++-------------+---------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM orders ORDER BY order_id;
++----------+-------------+------------+----------+-----------+
+| order_id | customer_id | order_date | amount   | status    |
++----------+-------------+------------+----------+-----------+
+|     1001 |           1 | 2025-01-05 | 12000.00 | Completed |
+|     1002 |           1 | 2025-02-10 |  8000.00 | Completed |
+|     1003 |           2 | 2025-01-15 | 25000.00 | Completed |
+|     1004 |           2 | 2025-03-01 |  5000.00 | Pending   |
+|     1005 |           3 | 2025-02-20 | 18000.00 | Completed |
+|     1006 |           4 | 2025-03-11 | 30000.00 | Completed |
+|     1007 |           4 | 2025-04-01 |  7000.00 | Cancelled |
++----------+-------------+------------+----------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary > (SELECT AVG(salary) FROM employees);
++---------------+-----------+
+| employee_name | salary    |
++---------------+-----------+
+| Aarav         |  90000.00 |
+| Meera         | 110000.00 |
+| Rohan         |  80000.00 |
+| Sara          |  95000.00 |
+| Ishaan        |  85000.00 |
++---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary = (SELECT MAX(salary) FROM employees);
++---------------+-----------+
+| employee_name | salary    |
++---------------+-----------+
+| Meera         | 110000.00 |
++---------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary = (SELECT MIN(salary) FROM employees);
++---------------+----------+
+| employee_name | salary   |
++---------------+----------+
+| Nisha         | 55000.00 |
+| Vikram        | 55000.00 |
++---------------+----------+
+2 rows in set (0.00 sec)
