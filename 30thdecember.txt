@@ -1,0 +1,602 @@
+Last login: Thu Dec 17 22:55:59 on ttys001
+udaymadhok@Udays-MacBook-Air ~ % /usr/local/mysql/bin/mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE subquery_lab;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> USE subquery_lab;
+Database changed
+mysql> CREATE TABLE departments (
+    -> department_id INT PRIMARY KEY,
+    -> department_name VARCHAR(50) NOT NULL,
+    -> location VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE employees (
+    -> employee_id INT PRIMARY KEY,
+    -> employee_name VARCHAR(60) NOT NULL,
+    -> department_id INT,
+    -> manager_id INT,
+    -> salary DECIMAL(10,2),
+    -> hire_date DATE,
+    -> job_title VARCHAR(50),
+    -> FOREIGN KEY (department_id) REFERENCES departments(department_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE customers (
+    -> customer_id INT PRIMARY KEY,
+    -> customer_name VARCHAR(60) NOT NULL,
+    -> city VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CREATE TABLE orders (
+    -> order_id INT PRIMARY KEY,
+    -> customer_id INT,
+    -> order_date DATE,
+    -> amount DECIMAL(10,2),
+    -> status VARCHAR(20),
+    -> FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> INSERT INTO departments VALUES
+    -> (10, 'Analytics', 'Gurugram'),
+    -> (20, 'Engineering', 'Bengaluru'),
+    -> (30, 'Sales', 'Mumbai'),
+    -> (40, 'HR', 'Gurugram');
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employees VALUES
+    -> (101, 'Aarav', 10, NULL, 90000, '2022-01-10', 'Manager'),
+    -> (102, 'Diya', 10, 101, 65000, '2023-03-15', 'Analyst'),
+    -> (103, 'Kabir', 10, 101, 65000, '2024-06-01', 'Analyst'),
+    -> (104, 'Meera', 20, NULL, 110000,'2021-07-20', 'Manager'),
+    -> (105, 'Rohan', 20, 104, 80000, '2022-11-05', 'Engineer'),
+    -> (106, 'Sara', 20, 104, 95000, '2023-02-12', 'Engineer'),
+    -> (107, 'Ishaan',30, NULL, 85000, '2020-09-09', 'Manager'),
+    -> (108, 'Nisha', 30, 107, 55000, '2024-01-18', 'Sales Rep'),
+    -> (109, 'Vikram',30, 107, 55000, '2024-04-22', 'Sales Rep'),
+    -> (110, 'Tara', 40, NULL, 60000, '2023-08-30', 'HR Executive');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO customers VALUES
+    -> (1, 'Northstar Ltd', 'Delhi'),
+    -> (2, 'BluePeak', 'Mumbai'),
+    -> (3, 'GreenField', 'Pune'),
+    -> (4, 'Orbit Works', 'Delhi'),
+    -> (5, 'Nova Retail', 'Jaipur');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO orders VALUES
+    -> (1001, 1, '2025-01-05', 12000, 'Completed'),
+    -> (1002, 1, '2025-02-10', 8000, 'Completed'),
+    -> (1003, 2, '2025-01-15', 25000, 'Completed'),
+    -> (1004, 2, '2025-03-01', 5000, 'Pending'),
+    -> (1005, 3, '2025-02-20', 18000, 'Completed'),
+    -> (1006, 4, '2025-03-11', 30000, 'Completed'),
+    -> (1007, 4, '2025-04-01', 7000, 'Cancelled');
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM departments;
++---------------+-----------------+-----------+
+| department_id | department_name | location  |
++---------------+-----------------+-----------+
+|            10 | Analytics       | Gurugram  |
+|            20 | Engineering     | Bengaluru |
+|            30 | Sales           | Mumbai    |
+|            40 | HR              | Gurugram  |
++---------------+-----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees ORDER BY employee_id;
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+| employee_id | employee_name | department_id | manager_id | salary    | hire_date  | job_title    |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+|         101 | Aarav         |            10 |       NULL |  90000.00 | 2022-01-10 | Manager      |
+|         102 | Diya          |            10 |        101 |  65000.00 | 2023-03-15 | Analyst      |
+|         103 | Kabir         |            10 |        101 |  65000.00 | 2024-06-01 | Analyst      |
+|         104 | Meera         |            20 |       NULL | 110000.00 | 2021-07-20 | Manager      |
+|         105 | Rohan         |            20 |        104 |  80000.00 | 2022-11-05 | Engineer     |
+|         106 | Sara          |            20 |        104 |  95000.00 | 2023-02-12 | Engineer     |
+|         107 | Ishaan        |            30 |       NULL |  85000.00 | 2020-09-09 | Manager      |
+|         108 | Nisha         |            30 |        107 |  55000.00 | 2024-01-18 | Sales Rep    |
+|         109 | Vikram        |            30 |        107 |  55000.00 | 2024-04-22 | Sales Rep    |
+|         110 | Tara          |            40 |       NULL |  60000.00 | 2023-08-30 | HR Executive |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM customers;
++-------------+---------------+--------+
+| customer_id | customer_name | city   |
++-------------+---------------+--------+
+|           1 | Northstar Ltd | Delhi  |
+|           2 | BluePeak      | Mumbai |
+|           3 | GreenField    | Pune   |
+|           4 | Orbit Works   | Delhi  |
+|           5 | Nova Retail   | Jaipur |
++-------------+---------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM orders ORDER BY order_id;
++----------+-------------+------------+----------+-----------+
+| order_id | customer_id | order_date | amount   | status    |
++----------+-------------+------------+----------+-----------+
+|     1001 |           1 | 2025-01-05 | 12000.00 | Completed |
+|     1002 |           1 | 2025-02-10 |  8000.00 | Completed |
+|     1003 |           2 | 2025-01-15 | 25000.00 | Completed |
+|     1004 |           2 | 2025-03-01 |  5000.00 | Pending   |
+|     1005 |           3 | 2025-02-20 | 18000.00 | Completed |
+|     1006 |           4 | 2025-03-11 | 30000.00 | Completed |
+|     1007 |           4 | 2025-04-01 |  7000.00 | Cancelled |
++----------+-------------+------------+----------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary > (SELECT AVG(salary) FROM employees);
++---------------+-----------+
+| employee_name | salary    |
++---------------+-----------+
+| Aarav         |  90000.00 |
+| Meera         | 110000.00 |
+| Rohan         |  80000.00 |
+| Sara          |  95000.00 |
+| Ishaan        |  85000.00 |
++---------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary = (SELECT MAX(salary) FROM employees);
++---------------+-----------+
+| employee_name | salary    |
++---------------+-----------+
+| Meera         | 110000.00 |
++---------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT employee_name, salary
+    -> FROM employees
+    -> WHERE salary = (SELECT MIN(salary) FROM employees);
++---------------+----------+
+| employee_name | salary   |
++---------------+----------+
+| Nisha         | 55000.00 |
+| Vikram        | 55000.00 |
++---------------+----------+
+2 rows in set (0.00 sec)
+
+mysql> c
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'c' at line 1
+mysql> cd
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cd' at line 1
+mysql> end
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'end' at line 1
+mysql> exit;
+Bye
+udaymadhok@Udays-MacBook-Air ~ % cd ~/Desktop/mysql-engineering-lab
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % git branch
+  main
+* uday-sql-practice
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % git status
+On branch uday-sql-practice
+Your branch is up to date with 'origin/uday-sql-practice'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	21st_dec.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % git add .
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % git commit -m "Add SQL practice"
+[uday-sql-practice 8aa6f10] Add SQL practice
+ 1 file changed, 186 insertions(+)
+ create mode 100644 21st_dec.txt
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % git push origin uday-sql-practice
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 2.17 KiB | 2.17 MiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/tyagibijnor/mysql-engineering-lab.git
+   d20310f..8aa6f10  uday-sql-practice -> uday-sql-practice
+udaymadhok@Udays-MacBook-Air mysql-engineering-lab % cd
+udaymadhok@Udays-MacBook-Air ~ % /usr/local/mysql/bin/mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| college             |
+| dailysql            |
+| db_for_group_by     |
+| information_schema  |
+| join_practice       |
+| mysql               |
+| performance_schema  |
+| pizza_sales         |
+| prac                |
+| sakila              |
+| sql_engineering_lab |
+| subquery_lab        |
+| sys                 |
+| world               |
++---------------------+
+14 rows in set (0.03 sec)
+
+mysql> use subquery lab;
+ERROR 1049 (42000): Unknown database 'subquery'
+mysql> use subquery_lab;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> SELECT * FROM departments;
++---------------+-----------------+-----------+
+| department_id | department_name | location  |
++---------------+-----------------+-----------+
+|            10 | Analytics       | Gurugram  |
+|            20 | Engineering     | Bengaluru |
+|            30 | Sales           | Mumbai    |
+|            40 | HR              | Gurugram  |
++---------------+-----------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employees ORDER BY employee_id;
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+| employee_id | employee_name | department_id | manager_id | salary    | hire_date  | job_title    |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+|         101 | Aarav         |            10 |       NULL |  90000.00 | 2022-01-10 | Manager      |
+|         102 | Diya          |            10 |        101 |  65000.00 | 2023-03-15 | Analyst      |
+|         103 | Kabir         |            10 |        101 |  65000.00 | 2024-06-01 | Analyst      |
+|         104 | Meera         |            20 |       NULL | 110000.00 | 2021-07-20 | Manager      |
+|         105 | Rohan         |            20 |        104 |  80000.00 | 2022-11-05 | Engineer     |
+|         106 | Sara          |            20 |        104 |  95000.00 | 2023-02-12 | Engineer     |
+|         107 | Ishaan        |            30 |       NULL |  85000.00 | 2020-09-09 | Manager      |
+|         108 | Nisha         |            30 |        107 |  55000.00 | 2024-01-18 | Sales Rep    |
+|         109 | Vikram        |            30 |        107 |  55000.00 | 2024-04-22 | Sales Rep    |
+|         110 | Tara          |            40 |       NULL |  60000.00 | 2023-08-30 | HR Executive |
++-------------+---------------+---------------+------------+-----------+------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM customers;
++-------------+---------------+--------+
+| customer_id | customer_name | city   |
++-------------+---------------+--------+
+|           1 | Northstar Ltd | Delhi  |
+|           2 | BluePeak      | Mumbai |
+|           3 | GreenField    | Pune   |
+|           4 | Orbit Works   | Delhi  |
+|           5 | Nova Retail   | Jaipur |
++-------------+---------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM orders ORDER BY order_id;
++----------+-------------+------------+----------+-----------+
+| order_id | customer_id | order_date | amount   | status    |
++----------+-------------+------------+----------+-----------+
+|     1001 |           1 | 2025-01-05 | 12000.00 | Completed |
+|     1002 |           1 | 2025-02-10 |  8000.00 | Completed |
+|     1003 |           2 | 2025-01-15 | 25000.00 | Completed |
+|     1004 |           2 | 2025-03-01 |  5000.00 | Pending   |
+|     1005 |           3 | 2025-02-20 | 18000.00 | Completed |
+|     1006 |           4 | 2025-03-11 | 30000.00 | Completed |
+|     1007 |           4 | 2025-04-01 |  7000.00 | Cancelled |
++----------+-------------+------------+----------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> select employee_name
+    -> from employees
+    -> where salary >(select avg(salary) from employees);
++---------------+
+| employee_name |
++---------------+
+| Aarav         |
+| Meera         |
+| Rohan         |
+| Sara          |
+| Ishaan        |
++---------------+
+5 rows in set (0.02 sec)
+
+mysql> select employee_name
+    -> from employees
+    -> where salary=(select max(salary) from employees);
++---------------+
+| employee_name |
++---------------+
+| Meera         |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select employee_name
+    ->     -> from employees
+    ->     -> where salary=(select min(salary) from employees);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from employees
+    -> where salary=(select min(salary) from employees)' at line 2
+mysql> SELECT employee_name
+    -> FROM employees
+    -> WHERE salary = (SELECT MIN(salary) FROM employees);
++---------------+
+| employee_name |
++---------------+
+| Nisha         |
+| Vikram        |
++---------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE department (
+    ->     dept_id INT PRIMARY KEY,
+    ->     dept_name VARCHAR(50) NOT NULL,
+    ->     location VARCHAR(50)
+    -> );
+ERROR 4031 (HY000): The client was disconnected by the server because of inactivity. See wait_timeout and interactive_timeout for configuring this behavior.
+No connection. Trying to reconnect...
+Connection id:    11
+Current database: subquery_lab
+
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> CREATE TABLE department (
+    ->     dept_id INT PRIMARY KEY,
+    ->     dept_name VARCHAR(50) NOT NULL,
+    ->     location VARCHAR(50)
+    -> );
+ERROR 1050 (42S01): Table 'department' already exists
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| college             |
+| dailysql            |
+| db_for_group_by     |
+| information_schema  |
+| join_practice       |
+| mysql               |
+| performance_schema  |
+| pizza_sales         |
+| prac                |
+| sakila              |
+| sql_engineering_lab |
+| subquery_lab        |
+| sys                 |
+| world               |
++---------------------+
+14 rows in set (0.00 sec)
+
+mysql> create database practice_2;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use practice_2;
+Database changed
+mysql> CREATE TABLE department (
+    ->     dept_id INT PRIMARY KEY,
+    ->     dept_name VARCHAR(50) NOT NULL,
+    ->     location VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE employee (
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50) NOT NULL,
+    ->     salary DECIMAL(10,2),
+    ->     joining_date DATE,
+    ->     dept_id INT,
+    ->     FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO department (dept_id, dept_name, location)
+    -> VALUES
+    -> (101, 'IT', 'Bangalore'),
+    -> (102, 'HR', 'Delhi'),
+    -> (103, 'Finance', 'Mumbai'),
+    -> (104, 'Marketing', 'Gurgaon'),
+    -> (105, 'Sales', 'Pune');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employee (emp_id, emp_name, salary, joining_date, dept_id)
+    -> VALUES
+    -> (1, 'Rahul', 45000, '2024-01-15', 101),
+    -> (2, 'Priya', 55000, '2023-05-20', 102),
+    -> (3, 'Amit', 60000, '2022-08-10', 101),
+    -> (4, 'Neha', 40000, '2024-03-12', 103),
+    -> (5, 'Karan', 50000, '2023-11-05', 104),
+    -> (6, 'Sneha', 65000, '2021-06-18', 105),
+    -> (7, 'Arjun', 48000, '2024-07-01', 103),
+    -> (8, 'Riya', 70000, '2022-02-14', 101),
+    -> (9, 'Varun', 35000, '2025-01-10', 102),
+    -> (10, 'Ankit', 52000, '2023-09-25', 104);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM department;
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|     101 | IT        | Bangalore |
+|     102 | HR        | Delhi     |
+|     103 | Finance   | Mumbai    |
+|     104 | Marketing | Gurgaon   |
+|     105 | Sales     | Pune      |
++---------+-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM employee;
++--------+----------+----------+--------------+---------+
+| emp_id | emp_name | salary   | joining_date | dept_id |
++--------+----------+----------+--------------+---------+
+|      1 | Rahul    | 45000.00 | 2024-01-15   |     101 |
+|      2 | Priya    | 55000.00 | 2023-05-20   |     102 |
+|      3 | Amit     | 60000.00 | 2022-08-10   |     101 |
+|      4 | Neha     | 40000.00 | 2024-03-12   |     103 |
+|      5 | Karan    | 50000.00 | 2023-11-05   |     104 |
+|      6 | Sneha    | 65000.00 | 2021-06-18   |     105 |
+|      7 | Arjun    | 48000.00 | 2024-07-01   |     103 |
+|      8 | Riya     | 70000.00 | 2022-02-14   |     101 |
+|      9 | Varun    | 35000.00 | 2025-01-10   |     102 |
+|     10 | Ankit    | 52000.00 | 2023-09-25   |     104 |
++--------+----------+----------+--------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> update employee
+    -> set salary=10000
+    -> where emp_id=2;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employee;
++--------+----------+----------+--------------+---------+
+| emp_id | emp_name | salary   | joining_date | dept_id |
++--------+----------+----------+--------------+---------+
+|      1 | Rahul    | 45000.00 | 2024-01-15   |     101 |
+|      2 | Priya    | 10000.00 | 2023-05-20   |     102 |
+|      3 | Amit     | 60000.00 | 2022-08-10   |     101 |
+|      4 | Neha     | 40000.00 | 2024-03-12   |     103 |
+|      5 | Karan    | 50000.00 | 2023-11-05   |     104 |
+|      6 | Sneha    | 65000.00 | 2021-06-18   |     105 |
+|      7 | Arjun    | 48000.00 | 2024-07-01   |     103 |
+|      8 | Riya     | 70000.00 | 2022-02-14   |     101 |
+|      9 | Varun    | 35000.00 | 2025-01-10   |     102 |
+|     10 | Ankit    | 52000.00 | 2023-09-25   |     104 |
++--------+----------+----------+--------------+---------+
+10 rows in set (0.00 sec)
+
+mysql> delete from employee
+    -> where emp_id=7;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM employee;
++--------+----------+----------+--------------+---------+
+| emp_id | emp_name | salary   | joining_date | dept_id |
++--------+----------+----------+--------------+---------+
+|      1 | Rahul    | 45000.00 | 2024-01-15   |     101 |
+|      2 | Priya    | 10000.00 | 2023-05-20   |     102 |
+|      3 | Amit     | 60000.00 | 2022-08-10   |     101 |
+|      4 | Neha     | 40000.00 | 2024-03-12   |     103 |
+|      5 | Karan    | 50000.00 | 2023-11-05   |     104 |
+|      6 | Sneha    | 65000.00 | 2021-06-18   |     105 |
+|      8 | Riya     | 70000.00 | 2022-02-14   |     101 |
+|      9 | Varun    | 35000.00 | 2025-01-10   |     102 |
+|     10 | Ankit    | 52000.00 | 2023-09-25   |     104 |
++--------+----------+----------+--------------+---------+
+9 rows in set (0.00 sec)
+
+mysql> select * from department;
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|     101 | IT        | Bangalore |
+|     102 | HR        | Delhi     |
+|     103 | Finance   | Mumbai    |
+|     104 | Marketing | Gurgaon   |
+|     105 | Sales     | Pune      |
++---------+-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     d.dept_name,
+    ->     COUNT(e.emp_id) AS total_employees
+    -> FROM department d
+    -> INNER JOIN employee e
+    ->     ON d.dept_id = e.dept_id
+    -> GROUP BY d.dept_id, d.dept_name;
++-----------+-----------------+
+| dept_name | total_employees |
++-----------+-----------------+
+| IT        |               3 |
+| HR        |               2 |
+| Finance   |               1 |
+| Marketing |               2 |
+| Sales     |               1 |
++-----------+-----------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT
+    ->     d.dept_name,
+    ->     AVG(e.salary) AS avg_salary
+    -> FROM departments d
+    -> JOIN employee e
+    ->     ON d.dept_id = e.dept_id
+    -> GROUP BY d.dept_name
+    -> HAVING AVG(e.salary) > 50000;
+ERROR 1146 (42S02): Table 'practice_2.departments' doesn't exist
+mysql> SELECT
+    ->     d.dept_name,
+    ->     AVG(e.salary) AS avg_salary
+    -> FROM department d
+    -> JOIN employee e
+    ->     ON d.dept_id = e.dept_id
+    -> GROUP BY d.dept_name
+    -> HAVING AVG(e.salary) > 50000;
++-----------+--------------+
+| dept_name | avg_salary   |
++-----------+--------------+
+| IT        | 58333.333333 |
+| Marketing | 51000.000000 |
+| Sales     | 65000.000000 |
++-----------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT
+    ->     emp_name,
+    ->     salary,
+    ->     CASE
+    ->         WHEN salary >= 60000 THEN 'High'
+    ->         WHEN salary >= 40000 THEN 'Medium'
+    ->         ELSE 'Low'
+    ->     END AS salary_category
+    -> FROM employee;
++----------+----------+-----------------+
+| emp_name | salary   | salary_category |
++----------+----------+-----------------+
+| Rahul    | 45000.00 | Medium          |
+| Priya    | 10000.00 | Low             |
+| Amit     | 60000.00 | High            |
+| Neha     | 40000.00 | Medium          |
+| Karan    | 50000.00 | Medium          |
+| Sneha    | 65000.00 | High            |
+| Riya     | 70000.00 | High            |
+| Varun    | 35000.00 | Low             |
+| Ankit    | 52000.00 | Medium          |
++----------+----------+-----------------+
+9 rows in set (0.00 sec)
+
+mysql> 
